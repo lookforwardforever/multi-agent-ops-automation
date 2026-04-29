@@ -1,0 +1,31 @@
+name: marketing_ops_campaign
+version: 1
+description: 面向增长、召回、转化场景的多 Agent 运营自动化工作流
+agents:
+  - PlannerAgent
+  - ResearchAgent
+  - ExecutorAgent
+  - ReviewerAgent
+  - ReporterAgent
+inputs:
+  required:
+    - goal
+  optional:
+    - audience
+    - channel
+    - deadline
+    - budget
+    - offer
+outputs:
+  - execution_plan
+  - campaign_brief
+  - message_drafts
+  - ticket_draft
+  - risk_review
+  - final_report
+safety:
+  default_mode: dry_run
+  require_manual_approval_for:
+    - real_external_send
+    - high_risk_claims
+    - sensitive_user_data
